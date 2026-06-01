@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:flutter_application_1/entities/producto.dart'; // ✅ Import correcto
+import 'package:flutter_application_1/entities/producto.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -14,7 +14,6 @@ class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController descController = TextEditingController();
   final TextEditingController precioController = TextEditingController();
 
-  // Un solo objeto con listas
   Product productos = Product(nombres: [], descripciones: [], precios: []);
 
   @override
@@ -62,7 +61,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   );
                 } else {
-                  // Agregar a las listas
                   productos.nombres.add(prodController.text);
                   productos.descripciones.add(descController.text);
                   productos.precios.add(precio);
@@ -73,7 +71,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   );
 
-                  // Limpiar campos
                   prodController.clear();
                   descController.clear();
                   precioController.clear();
@@ -83,7 +80,6 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
             ElevatedButton(
               onPressed: () {
-                // Pasar el objeto con todas las listas a la otra pantalla
                 context.go("/home_screen", extra: productos);
               },
               child: const Text("Sig. pag"),

@@ -1,4 +1,3 @@
-// entities/producto.dart
 class Product {
   List<String> nombres;
   List<String> descripciones;

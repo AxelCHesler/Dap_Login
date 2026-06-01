@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1/entities/producto.dart';
 
 class HomeScreen extends StatelessWidget {
-  final Product productos;
+  final Product productos; // 👈 Usa la clase correcta
 
   const HomeScreen({super.key, required this.productos});
 
