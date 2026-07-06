@@ -13,7 +13,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       title: 'Mi App',
-      routerConfig: router,
+      routerConfig: appRouter,
     );
   }
 }

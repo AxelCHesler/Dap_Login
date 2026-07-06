@@ -51,7 +51,7 @@ class _InicioScreenState extends State<InicioScreen> {
                   );
                   setState(() {
                     title = "Bienvenido";
-                    context.go("/login_screen");
+                    context.go("/login");
                   });
                 } else {
                   ScaffoldMessenger.of(context).showSnackBar(

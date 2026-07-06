@@ -2,90 +2,43 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_application_1/entities/producto.dart';
 
-class LoginScreen extends StatefulWidget {
+class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
-
-  @override
-  State<LoginScreen> createState() => _LoginScreenState();
-}
-
-class _LoginScreenState extends State<LoginScreen> {
-  final TextEditingController prodController = TextEditingController();
-  final TextEditingController descController = TextEditingController();
-  final TextEditingController precioController = TextEditingController();
-
-  Product productos = Product(nombres: [], descripciones: [], precios: []);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Bienvenido")),
-      body: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            TextField(
-              controller: prodController,
-              decoration: const InputDecoration(
-                icon: Icon(Icons.shopping_cart),
-                labelText: "Nombre",
+      appBar: AppBar(title: const Text("Flores disponibles")),
+      body: ListView.builder(
+        itemCount: flores.nombres.length,
+        itemBuilder: (context, index) {
+          return Card(
+            child: ListTile(
+              leading: ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Image.network(
+                  flores.imagenes[index],
+                  width: 50,
+                  height: 50,
+                  fit: BoxFit.cover,
+                ),
               ),
-            ),
-            TextField(
-              controller: descController,
-              decoration: const InputDecoration(
-                icon: Icon(Icons.description),
-                labelText: "Descripción",
-              ),
-            ),
-            TextField(
-              controller: precioController,
-              decoration: const InputDecoration(
-                icon: Icon(Icons.attach_money),
-                labelText: "Precio",
-              ),
-              keyboardType: TextInputType.number,
-            ),
-            const SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: () {
-                double? precio = double.tryParse(precioController.text);
-
-                if (prodController.text.isEmpty ||
-                    descController.text.isEmpty ||
-                    precio == null) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text("Completa todos los campos correctamente"),
-                    ),
-                  );
-                } else {
-                  productos.nombres.add(prodController.text);
-                  productos.descripciones.add(descController.text);
-                  productos.precios.add(precio);
-
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text("Producto ingresado correctamente"),
-                    ),
-                  );
-
-                  prodController.clear();
-                  descController.clear();
-                  precioController.clear();
-                }
+              title: Text(flores.nombres[index]),
+              subtitle: Text(flores.descripciones[index]),
+              trailing: const Icon(Icons.arrow_forward),
+              onTap: () {
+                context.go(
+                  "/home_screen",
+                  extra: {
+                    "nombre": flores.nombres[index],
+                    "descripcion": flores.descripciones[index],
+                    "imagen": flores.imagenes[index],
+                  },
+                );
               },
-              child: const Text("Ingreso"),
             ),
-            ElevatedButton(
-              onPressed: () {
-                context.go("/home_screen", extra: productos);
-              },
-              child: const Text("Sig. pag"),
-            ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }

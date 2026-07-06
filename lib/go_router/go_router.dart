@@ -1,26 +1,23 @@
 import 'package:go_router/go_router.dart';
-import 'package:flutter_application_1/screens/home_screen.dart';
 import 'package:flutter_application_1/screens/login_screen.dart';
 import 'package:flutter_application_1/screens/inicio_screen.dart';
-import 'package:flutter_application_1/entities/producto.dart';
+import 'package:flutter_application_1/screens/home_screen.dart';
 
-final GoRouter router = GoRouter(
+final appRouter = GoRouter(
+  initialLocation: '/inicio',
   routes: [
-    GoRoute(path: '/', builder: (context, state) => const InicioScreen()),
+    GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
+    GoRoute(path: '/inicio', builder: (context, state) => const InicioScreen()),
     GoRoute(
       path: '/home_screen',
       builder: (context, state) {
-        final productos = state.extra as Product;
-        return HomeScreen(productos: productos);
+        final data = state.extra as Map<String, String>;
+        return HomeScreen(
+          nombre: data["nombre"]!,
+          descripcion: data["descripcion"]!,
+          imagen: data["imagen"]!,
+        );
       },
-    ),
-    GoRoute(
-      path: '/inicio_screen',
-      builder: (context, state) => const InicioScreen(),
-    ),
-    GoRoute(
-      path: '/login_screen',
-      builder: (context, state) => const LoginScreen(),
     ),
   ],
 );
